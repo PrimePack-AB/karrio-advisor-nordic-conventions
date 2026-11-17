@@ -18,6 +18,9 @@ The full territory table and the determinations above are specified in the [spec
 The advisories are reminders, not compliance guarantees.
 The consumer owns compliance with carrier terms and customs rules and should verify each advisory against the cited sources, which may change.
 An attestation is the consumer's own commitment to perform the procedure; the plugin checks claims against the conventions that govern the lane, not against the consumer's warehouse.
+Certification is the label purchase itself: the sender sets `customs.certify` and books, taking responsibility for the correctness of the customs data.
+Verification of documents upstream of the purchase, signature and stamp auditing of packing operators included, lives in the consumer's logistics management system, not in karrio, which keeps no audit log for quality assurance.
+Neither the carrier API nor this plugin verifies a shipping label or a stamped document at booking time, so faults such as a wrong customer number pass through booking and surface after it, for example as follow-up fees.
 
 ## Non-goals
 
