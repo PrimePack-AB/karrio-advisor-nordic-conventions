@@ -12,7 +12,7 @@
 
 ## 3. Specification Purpose
 
-- [ ] 3.1 Edit the Purpose of `openspec/specs/plugins/advisor-nordic-conventions/spec.md` directly, re-pointing its karrio-postnord citations at 3e8fda4 to 3d7ad71 as design.md's table gives, after checking each cited line at 3d7ad71.
+- [x] 3.1 Edit the Purpose of `openspec/specs/plugins/advisor-nordic-conventions/spec.md` directly, re-pointing its karrio-postnord citations at 3e8fda4 to 3d7ad71 as design.md's table gives, after checking each cited line at 3d7ad71.
 
 ## 4. Connector sync
 
