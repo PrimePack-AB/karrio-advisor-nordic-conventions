@@ -22,9 +22,10 @@
 ## 5. Validation and archive
 
 - [x] 5.1 Run `openspec validate align-postnord-cn23-label-claim`; with `--strict` it reports only the warning that a requirement's text exceeds 500 characters, which the main specification's same requirements already raise, for the Postpaket Utrikes and invoice type requirements.
-- [ ] 5.2 Re-run the PostNord claim audit before archive; if karrio-postnord `origin/main` moved and a cited behaviour changed, update this change instead of archiving, otherwise archive it.
+- [x] 5.2 Re-run the PostNord claim audit before archive; if karrio-postnord `origin/main` moved and a cited behaviour changed, update this change instead of archiving, otherwise archive it.
 
 ## Apply notes
 
 Task 4.1, 2026-12-21: karrio-postnord `origin/main` is still 3d7ad71, the connector imports against the fork SDK at both commits, and the SDK capability check passes; with `connectors/postnord` at 3d7ad71 and `connectors/dhl-freight-sweden` at 419ecc6, pytest passes 268 tests and 278 subtests and `unittest discover -f tests` runs 268 tests with no failure and no skip.
 The `lanes.py` service-set comment advances to 3d7ad71 `units.py:202-216 and 480-496`, whose content is identical to f9e1807 `units.py:155-169 and 319-335`.
+Task 5.2, 2026-12-21: before archive karrio-postnord `origin/main` is still 3d7ad71, so no cited behaviour moved; the message's ZPL printout origin was dropped by the user's ruling of the same day and remains in `PN_CONNECTOR_INTERNATIONAL_PARCEL_CN23`'s statement.
