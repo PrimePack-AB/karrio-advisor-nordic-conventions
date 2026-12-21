@@ -140,11 +140,13 @@ def _forget_package(package: str) -> None:
 
 
 def connector_units(test_case: unittest.TestCase, carrier_name: str) -> types.ModuleType:
-    """Import a connector's units module, or skip the test if any exception escapes the import.
+    """Import a connector's units module, skipping the test only on ``ImportError``.
 
+    Any other exception from the import fails the test, so a connector that no
+    longer imports against the installed SDK is never mistaken for an absent one.
     A failed import, here or in ``karrio.references.import_extensions``, can leave
     submodules in ``sys.modules`` without their package; those are dropped before
-    importing, and everything under the package is dropped after a failure, so a
+    importing, and everything under the package is dropped after any failure, so a
     partially initialized module is never returned.
     """
     package = f"karrio.providers.{carrier_name}"
@@ -152,6 +154,9 @@ def connector_units(test_case: unittest.TestCase, carrier_name: str) -> types.Mo
         _forget_package(package)
     try:
         return importlib.import_module(f"{package}.units")
-    except Exception as error:
+    except ImportError as error:
         _forget_package(package)
         test_case.skipTest(f"{carrier_name} connector is not importable: {type(error).__name__}: {error}")
+    except Exception:
+        _forget_package(package)
+        raise
