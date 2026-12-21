@@ -22,7 +22,7 @@ INTERNATIONAL_PARCEL = "international_parcel"
 PARCEL = "parcel"
 
 # The PostNord connector's LETTER_SERVICES and INTERNATIONAL_PARCEL_SERVICE
-# (karrio-postnord f9e1807, units.py:155-169 and 319-335), as unified name and
+# (karrio-postnord 3d7ad71, units.py:202-216 and 480-496), as unified name and
 # carrier code pairs.
 POSTNORD_LETTER_SERVICES: typing.Dict[str, str] = {
     "postnord_tracked": "04",
