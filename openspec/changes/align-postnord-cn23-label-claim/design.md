@@ -27,9 +27,9 @@ The other International Parcel claims hold at 3d7ad71: the CN23 structure (`unit
 
 The connector sentence of `advisor_nordic_conventions_postnord_se_postpaket_commercial_invoice` becomes, for both the Norway and the other destinations text:
 
-> The connector currently sends CN23 declaration data and no invoice for International Parcel; it returns the CN23 as a separate document only when postnord_standalone_customs_documents is set. In a test-mode booking PostNord composed the CN23 onto the label, and the connector checks PDF and ZPL labels for the CN23 markers, the ZPL marker measured on a printout from the DHL API farm; production composition is unverified, so supply the invoice yourself and check that the printed CN23 travels with the parcel.
+> The connector currently sends CN23 declaration data and no invoice for International Parcel; it returns the CN23 as a separate document only when postnord_standalone_customs_documents is set. In a test-mode booking PostNord composed the CN23 onto the label, and the connector checks PDF and ZPL labels for the CN23 markers; production composition is unverified, so supply the invoice yourself and check that the printed CN23 travels with the parcel.
 
-The DHL API farm clause states only what the connector's own documents state, the printout's origin, and draws no conclusion about it; the user's ruling of 2026-12-21 keeps the caveat only on that condition.
+The ZPL marker's printout origin, which the development guide gives as the DHL API farm, stays in `PN_CONNECTOR_INTERNATIONAL_PARCEL_CN23`'s statement and out of the message, by the user's ruling of 2026-12-21.
 "Production composition is unverified" restates PN `README.md#L237`, as the f9e1807 wording did.
 
 ## Citations

@@ -10,7 +10,7 @@ The specification's Purpose and three of its requirements still cite karrio-post
 
 ## What Changes
 
-- The Postpaket Utrikes invoice advisory states that the connector checks PDF and ZPL labels for the CN23 markers, the ZPL marker measured on a printout the connector's development guide gives as from the DHL API farm, and that production composition is unverified; the CN23 data, the opt-in standalone CN23, the test-mode composition, and the instruction to supply the invoice and check the printed CN23 are unchanged.
+- The Postpaket Utrikes invoice advisory states that the connector checks PDF and ZPL labels for the CN23 markers and that production composition is unverified; the ZPL marker's printout origin, which the connector's development guide gives as the DHL API farm, stays in the source's statement and out of the message; the CN23 data, the opt-in standalone CN23, the test-mode composition, and the instruction to supply the invoice and check the printed CN23 are unchanged.
   The level, trigger, destinations, copy counts, and Norway routes are unchanged.
 - The recorded gap on the printed CN23 for non-commercial International Parcel drops "or for ZPL labels" and states that the connector's ZPL check rests on that DHL API farm printout.
 - `PN_CONNECTOR_README_URL` and its footnote move to karrio-postnord 3d7ad71 (read 2026-12-21), and the three PostNord connector sources re-quote and re-locate their README lines and code at that commit; `PN_CONNECTOR_INTERNATIONAL_PARCEL_CN23` quotes README L240 and L243 and the development guide's printout origin instead of the removed L212 sentences.

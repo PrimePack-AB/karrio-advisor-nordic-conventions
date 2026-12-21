@@ -112,7 +112,7 @@ def se_postpaket_commercial_invoice(request, context) -> typing.List[models.Mess
         "The connector currently sends CN23 declaration data and no invoice for International Parcel; "
         "it returns the CN23 as a separate document only when postnord_standalone_customs_documents is set. "
         "In a test-mode booking PostNord composed the CN23 onto the label, and the connector checks PDF and ZPL labels "
-        "for the CN23 markers, the ZPL marker measured on a printout from the DHL API farm; "
+        "for the CN23 markers; "
         "production composition is unverified, "
         "so supply the invoice yourself and check that the printed CN23 travels with the parcel."
     )
