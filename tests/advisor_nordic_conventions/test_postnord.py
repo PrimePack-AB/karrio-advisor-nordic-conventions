@@ -151,8 +151,9 @@ class TestNordicConventionsPostNordSENoDigitalInvoice(unittest.TestCase):
 POSTPAKET_CONNECTOR_NOTE = (
     "The connector currently sends CN23 declaration data and no invoice for International Parcel; "
     "it returns the CN23 as a separate document only when postnord_standalone_customs_documents is set. "
-    "In a test-mode booking PostNord composed the CN23 onto the label, and the connector checks PDF labels for it; "
-    "production composition and ZPL labels are unverified, "
+    "In a test-mode booking PostNord composed the CN23 onto the label, and the connector checks PDF and ZPL labels "
+    "for the CN23 markers, the ZPL marker measured on a printout from the DHL API farm; "
+    "production composition is unverified, "
     "so supply the invoice yourself and check that the printed CN23 travels with the parcel."
 )
 POSTPAKET_SOURCES = [
@@ -205,10 +206,12 @@ class TestNordicConventionsPostNordSEPostpaketCommercialInvoice(unittest.TestCas
         self.assertIn("triplicate", POSTPAKET_SOURCES[1]["statement"])
         self.assertIn("tre exemplar", POSTPAKET_SOURCES[2]["statement"])
         self.assertIn(
-            "karrio-postnord/blob/f9e1807314a46a3a02ea3d9e538e3913b6e42d2f/README.md",
+            "karrio-postnord/blob/3d7ad71e413f97206b329e6d600adbb3be828849/README.md",
             POSTPAKET_CODE_SOURCES[0]["reference"],
         )
         self.assertIn("books the CN23 unconditionally", POSTPAKET_CODE_SOURCES[0]["statement"])
+        self.assertIn("Labels are verified in both formats", POSTPAKET_CODE_SOURCES[0]["statement"])
+        self.assertNotIn("a ZPL label skips the check", POSTPAKET_CODE_SOURCES[0]["statement"])
 
     def test_sale_like_content_triggers_the_advisory(self):
         request = fixture.shipment(

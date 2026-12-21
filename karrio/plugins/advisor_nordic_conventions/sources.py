@@ -6,7 +6,7 @@ Each ``Source`` carries the evidence tag of the karrio fork's facts note
 repository code or a vendored or cited carrier API specification, W is public
 carrier or authority documentation, and I is inference. Connector behaviour is cited from the
 standalone connectors: karrio-postnord's README and code at commit
-f9e1807314a46a3a02ea3d9e538e3913b6e42d2f, and karrio-dhl-freight-sweden's
+3d7ad71e413f97206b329e6d600adbb3be828849, and karrio-dhl-freight-sweden's
 README and docs pages at commit a598a41 and the commits that introduced its
 refusals.
 """
@@ -41,7 +41,7 @@ DHL_CONNECTOR_DESTINATIONS_URL = "https://github.com/PrimePack-AB/karrio-dhl-fre
 DHL_CONNECTOR_TERRITORY_CHECK = "https://github.com/PrimePack-AB/karrio-dhl-freight-sweden/commit/c03bdd1f2505448eda3fca97d965b3c40026b1cb (committed 2026-10-08)"
 DHL_CONNECTOR_JOINT_DECLARATION_CHECK = "https://github.com/PrimePack-AB/karrio-dhl-freight-sweden/commit/20d3116c7138f145b8ac2a83e1a43567de160468 (committed 2026-10-08)"
 DHL_CONNECTOR_COMMERCIAL_INVOICE_CHECK = "https://github.com/PrimePack-AB/karrio-dhl-freight-sweden/commit/3f4179f9609cdfbe52f044da3a19d870048b023c (committed 2026-10-06)"
-PN_CONNECTOR_README_URL = "https://github.com/PrimePack-AB/karrio-postnord/blob/f9e1807314a46a3a02ea3d9e538e3913b6e42d2f/README.md (read 2026-10-19)"
+PN_CONNECTOR_README_URL = "https://github.com/PrimePack-AB/karrio-postnord/blob/3d7ad71e413f97206b329e6d600adbb3be828849/README.md (read 2026-12-21)"
 SKE_VOEC_GUIDELINES_URL = "https://www.skatteetaten.no/globalassets/bedrift-og-organisasjon/voec/sell-charge-and-ship-goods-to-norway.pdf (PDF modified 2025-03-28, read 2026-10-16)"
 SKE_VOEC_B2B_URL = "https://www.skatteetaten.no/globalassets/bedrift-og-organisasjon/voec/how-to-treat-b2b-sales-2026.pdf (PDF created 2026-02-04, read 2026-10-16)"
 TOLL_VOEC_PAGE_URL = "https://www.toll.no/no/bedrift/import/voec/om-voec-ordningen (oppdatert 2025-11-27, read 2026-10-16)"
@@ -113,18 +113,18 @@ PN_SE_SV_PAGE_NORWAY_LETTERS = Source(
 PN_CONNECTOR_PARCEL_CUSTOMS_INVOICE = Source(
     "S",
     _ref(
-        "Customs declarations, At booking, L158, L162",
-        f"{PN_CONNECTOR_README_URL}; karrio/providers/postnord/units.py L499-L507 (customs_structure)",
+        "Customs declarations, At booking, L187, L191",
+        f"{PN_CONNECTOR_README_URL}; karrio/providers/postnord/units.py L663-L671 (customs_structure)",
     ),
     "PostNord connector README: \"When a shipment carries `customs` with at least one commodity, the booking embeds one customs structure selected by the service.\" and \"every other service is a parcel product and sends a customs invoice (`customsInvoice`)\".",
 )
 PN_CONNECTOR_INTERNATIONAL_PARCEL_CN23 = Source(
     "S",
     _ref(
-        "Customs declarations, At booking, L162-L164, L208, L212, L219",
-        f"{PN_CONNECTOR_README_URL}; karrio/providers/postnord/units.py L499-L507 (customs_structure), shipment/create.py L29-L38, L123-L148, and L194-L240 (CN23 label check) and L649-L702 (_customs_declaration_cn23)",
+        "Customs declarations, At booking, L191-L193, L237, L240, L243, L248",
+        f"{PN_CONNECTOR_README_URL}; docs/development/index.md L59 (ZPL printout origin); karrio/providers/postnord/units.py L663-L671 (customs_structure), stamping.py L137-L148 (DOCUMENT_SECTIONS), shipment/create.py L24-L31, L166-L213, and L249-L279 (CN23 label check) and L715-L772 (_customs_declaration_cn23)",
     ),
-    "PostNord connector README: \"International Parcel (91) sends a CN23 declaration (`customsDeclarationCN23`)\", \"International Parcel (91) books the CN23 unconditionally\", \"Duties after booking, such as printing the customs documents and attaching the invoice copies to the parcel, are the consumer's.\", \"For International Parcel (91), a test-mode sandbox booking carrying the mapper-built CN23 was accepted with `printoutComposition` `{cn23: 1, label: 1}` and one two-page A4 PDF — the parcel label on page 1, the CN23 on page 2\", \"test mode sends no EDI downstream, so production composition may differ\", \"International Parcel (91) labels are verified on PDF against the CN23 page-text markers seeded from that capture\", \"a ZPL label skips the check, no ZPL CN23 printout having been captured\", and \"For letter services and International Parcel (91), no standalone document is fetched unless the `postnord_standalone_customs_documents` opt-in is set\"; the CN23 carries no invoice number, date, or type.",
+    "PostNord connector README: \"International Parcel (91) sends a CN23 declaration (`customsDeclarationCN23`)\", \"International Parcel (91) books the CN23 unconditionally\", \"Duties after booking, such as printing the customs documents and attaching the invoice copies to the parcel, are the consumer's.\", \"For International Parcel (91), a test-mode sandbox booking carrying the mapper-built CN23 was accepted with `printoutComposition` `{cn23: 1, label: 1}` and one two-page A4 PDF — the parcel label on page 1, the CN23 on page 2\", \"test mode sends no EDI downstream, so production composition may differ\", \"Labels are verified in both formats: a letter (CN22) label must classify as `label_cn22` and an International Parcel (91) label as `label_cn23`, recognized on PDF by the CN23 page-text markers seeded from that capture and on ZPL by the CN23 marker described below.\", \"a locally held ZPL printout composing the parcel label format with a CN23 format opened by the `^FX CN23_CUSTOMS_DECLARATION^FS` comment, which is also the ZPL cn23 section marker\", and \"For letter services and International Parcel (91), no standalone document is fetched unless the `postnord_standalone_customs_documents` opt-in is set\"; the connector's development guide gives that ZPL printout's origin as \"International Parcel (91) label format followed by a CN23 format, from the DHL API farm\"; the CN23 carries no invoice number, date, or type.",
 )
 PN_SE_POSTPAKET_TERMS = Source(
     "W",
@@ -315,8 +315,8 @@ DHL_CONNECTOR_TRANSPORT_DECLARATION_DEFAULTS = Source(
 PN_CONNECTOR_COMMERCIAL_FLAG = Source(
     "S",
     _ref(
-        "Customs declarations, At booking, L190",
-        f"{PN_CONNECTOR_README_URL}; karrio/providers/postnord/shipment/create.py L837-L841",
+        "Customs declarations, At booking, L219",
+        f"{PN_CONNECTOR_README_URL}; karrio/providers/postnord/shipment/create.py L914-L918",
     ),
     "PostNord connector README, customs invoice mapping: \"`customs.commercial_invoice` | `type`: `COMMERCIAL` when true, `PROFORMA` when false or omitted\".",
 )
